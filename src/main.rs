@@ -1,4 +1,5 @@
 mod config;
+mod modules;
 
 use std::{
     io::{self, Write as _},
@@ -9,7 +10,7 @@ use anyhow::Result;
 use mlua::Lua;
 use pound::Parse;
 
-use crate::config::load_or_create_config;
+use crate::{config::load_or_create_config, modules::register_all};
 
 #[expect(
     clippy::doc_paragraphs_missing_punctuation,
@@ -27,6 +28,7 @@ fn main() -> Result<()> {
     let args = Args::parse();
 
     let lua = Lua::new();
+    register_all(&lua)?;
 
     let chunk = load_or_create_config(&lua, &args)?;
     let prompt: String = chunk.eval()?;

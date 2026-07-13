@@ -6,7 +6,8 @@ use xdg::BaseDirectories;
 
 use crate::Args;
 
-const BUILTIN_CONFIG: &str = r#"return "nunc > "
+const BUILTIN_CONFIG: &str = r#"
+    return (string.format("%s@%s > ", nunc.username(), nunc.hostname()))
 "#;
 
 pub fn load_or_create_config<'lua>(lua: &'lua Lua, args: &Args) -> Result<Chunk<'lua>> {
@@ -22,5 +23,5 @@ pub fn load_or_create_config<'lua>(lua: &'lua Lua, args: &Args) -> Result<Chunk<
 
     let code = fs::read(config_path)?;
 
-    Ok(lua.load(code))
+    Ok(lua.load(code).set_name(config_path.display().to_string()))
 }
