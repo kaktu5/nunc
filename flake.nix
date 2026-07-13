@@ -12,9 +12,9 @@
   };
 
   outputs = {
+    self,
     nixpkgs,
     fenix,
-    ...
   }: let
     inherit (nixpkgs) lib;
     inherit (lib.attrsets) mapAttrs zipAttrsWith;
@@ -28,9 +28,16 @@
     mapSystems ["aarch64-linux" "x86_64-linux"] (system: let
       pkgs = nixpkgs.legacyPackages.${system};
       rustfmt = fenix.packages.${system}.latest.rustfmt;
+
+      inherit (pkgs) callPackage;
     in {
       devShells.default = import ./nix/flake/devshell.nix {inherit lib pkgs rustfmt;};
 
       formatter = import ./nix/flake/formatter.nix {inherit lib pkgs rustfmt;};
+
+      packages = {
+        nunc = callPackage ./nix/package.nix {};
+        default = self.packages.${system}.nunc;
+      };
     });
 }

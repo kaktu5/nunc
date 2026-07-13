@@ -1,4 +1,5 @@
 [package]
+description = "Highly configurable, Lua-powered shell prompt"
 edition = "2024"
 license = "EUPL-1.2"
 name = "nunc"
