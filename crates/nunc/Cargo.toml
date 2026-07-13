@@ -1,0 +1,17 @@
+[package]
+description = "Highly configurable, Lua-powered shell prompt"
+edition.workspace = true
+license.workspace = true
+name = "nunc"
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+faccess.workspace = true
+mlua.workspace = true
+pound.workspace = true
+whoami.workspace = true
+xdg.workspace = true
+
+[lints]
+workspace = true

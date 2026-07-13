@@ -14,20 +14,21 @@
 
   rootPath = ../.;
 
-  cargoToml = importTOML /${rootPath}/Cargo.toml;
+  cargoToml = importTOML /${rootPath}/crates/nunc/Cargo.toml;
+  workspaceCargoToml = importTOML /${rootPath}/Cargo.toml;
 
   hasWild = isLinux && (isx86_64 || isAarch64);
 in
   buildRustPackage (finalAttrs: {
     pname = "nunc";
-    inherit (cargoToml.package) version;
+    inherit (workspaceCargoToml.workspace.package) version;
 
     src = toSource {
       root = rootPath;
       fileset = unions [
         /${rootPath}/Cargo.lock
         /${rootPath}/Cargo.toml
-        /${rootPath}/src
+        /${rootPath}/crates
       ];
     };
     cargoLock.lockFile = finalAttrs.src + /Cargo.lock;

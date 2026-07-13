@@ -2,8 +2,8 @@
 !/**/
 
 !/.cargo/config.toml
+!/crates/**/*.{rs,toml}
 !/nix/**/*.nix
-!/src/**/*.rs
 
 !/.envrc
 !/.gitattributes
