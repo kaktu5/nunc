@@ -1,0 +1,14 @@
+*
+!/**/
+
+!/.cargo/config.toml
+!/nix/**/*.nix
+!/src/**/*.rs
+
+!/.envrc
+!/.gitattributes
+!/.gitignore
+!/.{rustfmt,taplo}.toml
+!/Cargo.{toml,lock}
+!/flake.{lock,nix}
+!/license
