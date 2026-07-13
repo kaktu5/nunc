@@ -1,0 +1,14 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "nunc-core"
+version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+postcard.workspace = true
+serde.workspace = true
+xdg.workspace = true
+
+[lints]
+workspace = true

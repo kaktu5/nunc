@@ -1,4 +1,4 @@
-let nunc_bin = ("target/debug/nunc" | path expand)
+let nunc_bin = ("target/release/nunc" | path expand)
 
 load-env {
   PROMPT_INDICATOR: "",

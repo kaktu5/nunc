@@ -8,7 +8,6 @@ use crate::Args;
 
 const BUILTIN_CONFIG: &str = r##"local c = nunc.colors
 local cwd = nunc.cwd()
-
 local ro = nunc.is_readonly(cwd) and "[RO]" or ""
 
 local level = tonumber(os.getenv("NIX_SHELL_LEVEL") or "0") or 0

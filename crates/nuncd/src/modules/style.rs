@@ -1,13 +1,18 @@
+use std::sync::Arc;
+
 use anyhow::Result;
 use mlua::{Lua, Table, Value};
 
 use super::{Module, register_fns};
-use crate::utils::ansi::{COLOR_NAMES, color_to_bg_code, color_to_fg_code, wrap};
+use crate::{
+    ipc::Ipc,
+    utils::ansi::{COLOR_NAMES, color_to_bg_code, color_to_fg_code, wrap},
+};
 
 pub struct Style;
 
 impl Module for Style {
-    fn register(lua: &Lua, namespace: &Table) -> Result<()> {
+    fn register(lua: &Lua, namespace: &Table, _: Arc<Ipc>) -> Result<()> {
         let colors = lua.create_table()?;
         for (i, color) in COLOR_NAMES.iter().enumerate() {
             colors.set(*color, i)?;

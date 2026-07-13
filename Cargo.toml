@@ -11,7 +11,10 @@ version = "0.0.0"
 anyhow = "1.0.102"
 faccess = "0.2.4"
 mlua = { features = ["anyhow", "luajit", "vendored"], version = "0.12.0" }
+nunc-core.path = "crates/nunc-core"
+postcard = { features = ["use-std"], version = "1.1.3" }
 pound = "0.1.6"
+serde = { features = ["derive"], version = "1.0.228" }
 whoami = { default-features = false, features = ["std"], version = "2.1.2" }
 xdg = "3.0.0"
 
@@ -42,4 +45,5 @@ question_mark_used = "allow"
 ref_patterns = "allow"
 separated_literal_suffix = "allow"
 single_call_fn = "allow"
+std_instead_of_alloc = "allow"
 std_instead_of_core = "allow"

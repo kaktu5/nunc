@@ -12,6 +12,9 @@ mlua.workspace = true
 pound.workspace = true
 whoami.workspace = true
 xdg.workspace = true
+postcard.workspace = true
+serde.workspace = true
+nunc-core.workspace = true
 
 [lints]
 workspace = true
