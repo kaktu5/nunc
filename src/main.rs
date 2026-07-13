@@ -1,5 +1,6 @@
 mod config;
 mod modules;
+mod utils;
 
 use std::{
     io::{self, Write as _},

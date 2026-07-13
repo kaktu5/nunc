@@ -6,7 +6,9 @@ use xdg::BaseDirectories;
 
 use crate::Args;
 
-const BUILTIN_CONFIG: &str = r#"local cwd = nunc.cwd()
+const BUILTIN_CONFIG: &str = r##"local c = nunc.colors
+local cwd = nunc.cwd()
+
 local ro = nunc.is_readonly(cwd) and "[RO]" or ""
 
 local level = tonumber(os.getenv("NIX_SHELL_LEVEL") or "0") or 0
@@ -17,13 +19,13 @@ end
 
 return string.format(
     "%s@%s %s%s%s\n> ",
-    nunc.username():red(),
-    nunc.hostname():green(),
-    cwd:blue(),
-    ro,
-    nix_shell:blue()
+    nunc.username():underline():fg("#676767"),
+    nunc.hostname():italic():fg(c.green),
+    cwd:bg(c.cyan):bold():fg(c.black),
+    ro:fg(c.red),
+    nix_shell:fg(c.blue)
 )
-"#;
+"##;
 
 pub fn load_or_create_config<'lua>(lua: &'lua Lua, args: &Args) -> Result<Chunk<'lua>> {
     let config_path = if let &Some(ref path) = &args.config {
