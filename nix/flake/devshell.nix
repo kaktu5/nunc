@@ -19,5 +19,8 @@ in
 
       # toml
       inherit (pkgs) taplo;
+
+      # testing
+      inherit (pkgs) nushell;
     };
   }

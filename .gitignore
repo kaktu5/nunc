@@ -12,3 +12,5 @@
 !/Cargo.{toml,lock}
 !/flake.{lock,nix}
 !/license
+
+!/nunc.nu
