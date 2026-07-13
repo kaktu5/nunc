@@ -2,7 +2,7 @@ use anyhow::Result;
 use mlua::{Lua, Table};
 use whoami::{hostname, username};
 
-use super::{Module, ResultExt as _, TableExt as _, register_fns};
+use super::{Module, ResultExt as _, register_fns};
 
 pub struct System;
 

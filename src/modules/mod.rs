@@ -4,7 +4,7 @@ mod style;
 mod system;
 
 use anyhow::Result;
-pub use ext::{ResultExt, TableExt};
+pub use ext::ResultExt;
 use mlua::{Lua, Table};
 
 use crate::modules::{directory::Directory, style::Style, system::System};

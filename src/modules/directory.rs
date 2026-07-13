@@ -4,7 +4,7 @@ use anyhow::Result;
 use faccess::PathExt as _;
 use mlua::{Lua, Table};
 
-use super::{Module, ResultExt as _, TableExt as _, register_fns};
+use super::{Module, ResultExt as _, register_fns};
 
 fn cwd() -> Result<String> {
     Ok(env::current_dir()?.to_string_lossy().into_owned())
