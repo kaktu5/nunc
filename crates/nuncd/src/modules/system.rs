@@ -1,8 +1,7 @@
 use std::sync::Arc;
 
 use anyhow::Result;
-use mlua::{Error as LuaError, Lua, Table};
-use nunc_core::Query;
+use mlua::{Lua, Table};
 use whoami::hostname;
 
 use super::{Module, ResultExt as _, register_fns};
@@ -12,7 +11,7 @@ pub struct System;
 
 impl Module for System {
     fn register(lua: &Lua, namespace: &Table, ipc: Arc<Ipc>) -> Result<()> {
-        let ipc_user = ipc.clone();
+        let ipc_user = ipc;
 
         register_fns!(lua, namespace, {
             "hostname" => |_, ()| hostname().lua_err("failed to get hostname"),

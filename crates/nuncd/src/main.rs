@@ -32,11 +32,10 @@ fn main() -> Result<()> {
     let lua = Lua::new();
 
     for stream in listener.incoming() {
-        let stream = stream?;
-        let ipc = Arc::new(Ipc::new(stream)?);
+        let ipc = Arc::new(Ipc::new(stream?)?);
         ipc.wait_for_ready()?;
 
-        register_all(&lua, ipc.clone())?;
+        register_all(&lua, Arc::clone(&ipc))?;
 
         let chunk = load_or_create_config(&lua, &args)?;
         let prompt: String = chunk.eval()?;

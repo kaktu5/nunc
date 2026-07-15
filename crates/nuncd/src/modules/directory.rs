@@ -1,7 +1,7 @@
 use std::{path::PathBuf, sync::Arc};
 
 use anyhow::Result;
-use mlua::{Error as LuaError, Lua, Table};
+use mlua::{Lua, Table};
 
 use super::{Module, ResultExt as _, register_fns};
 use crate::ipc::Ipc;
@@ -10,8 +10,8 @@ pub struct Directory;
 
 impl Module for Directory {
     fn register(lua: &Lua, namespace: &Table, ipc: Arc<Ipc>) -> Result<()> {
-        let ipc_cwd = ipc.clone();
-        let ipc_ro = ipc.clone();
+        let ipc_cwd = Arc::clone(&ipc);
+        let ipc_ro = ipc;
 
         register_fns!(lua, namespace, {
             "cwd" => move |_, ()| {

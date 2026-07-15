@@ -1,7 +1,11 @@
-use std::os::unix::net::UnixStream;
+use std::{
+    env,
+    io::{self, Write as _},
+    os::unix::net::UnixStream,
+};
 
 use anyhow::{Result, anyhow};
-use faccess::PathExt;
+use faccess::PathExt as _;
 use nunc_core::{Channel, Query, QueryResult, ToClient, ToDaemon, get_socket_path};
 
 fn main() -> Result<()> {
@@ -11,6 +15,8 @@ fn main() -> Result<()> {
 
     channel.send(&ToDaemon::Ready)?;
 
+    let mut stdout = io::stdout().lock();
+
     loop {
         let msg: ToClient = channel.recv()?;
         match msg {
@@ -19,7 +25,8 @@ fn main() -> Result<()> {
                 channel.send(&ToDaemon::QueryResult(result))?;
             },
             ToClient::Prompt(prompt) => {
-                print!("{}", prompt);
+                write!(stdout, "{prompt}")?;
+                stdout.flush()?;
                 break;
             },
         }
@@ -30,8 +37,8 @@ fn main() -> Result<()> {
 fn handle_query(query: Query) -> Result<QueryResult> {
     match query {
         Query::GetUser => Ok(QueryResult::User(whoami::username()?)),
-        Query::GetCwd => Ok(QueryResult::Cwd(std::env::current_dir()?)),
+        Query::GetCwd => Ok(QueryResult::Cwd(env::current_dir()?)),
         Query::IsReadOnly(path) => Ok(QueryResult::IsReadOnly(!path.writable())),
-        _ => Err(anyhow!("unhandled query variant")),
+        Query::GetEnv(_) => Err(anyhow!("unhandled query variant")),
     }
 }

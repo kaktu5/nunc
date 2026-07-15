@@ -1,9 +1,9 @@
 use std::{
-    io::{BufRead, BufReader, Read, Write},
+    io::{BufRead as _, BufReader, Read, Write},
     path::PathBuf,
 };
 
-use anyhow::{Context, Result};
+use anyhow::{Context as _, Result};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use xdg::BaseDirectories;
 
@@ -41,6 +41,7 @@ pub struct Channel<R: Read, W: Write> {
 }
 
 impl<R: Read, W: Write> Channel<R, W> {
+    #[inline]
     pub fn new(reader: R, writer: W) -> Self {
         Self {
             reader: BufReader::new(reader),
@@ -48,6 +49,7 @@ impl<R: Read, W: Write> Channel<R, W> {
         }
     }
 
+    #[inline]
     pub fn send<T: Serialize>(&mut self, msg: &T) -> Result<()> {
         let buf = postcard::to_allocvec_cobs(msg)?;
         self.writer.write_all(&buf)?;
@@ -56,6 +58,7 @@ impl<R: Read, W: Write> Channel<R, W> {
         Ok(())
     }
 
+    #[inline]
     pub fn recv<T: DeserializeOwned>(&mut self) -> Result<T> {
         let mut buf = Vec::new();
         self.reader.read_until(0x00, &mut buf)?;

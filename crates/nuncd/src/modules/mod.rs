@@ -22,8 +22,8 @@ pub trait Module {
 pub fn register_all(lua: &Lua, ipc: Arc<Ipc>) -> Result<()> {
     let nunc = lua.create_table()?;
 
-    Directory::register(lua, &nunc, ipc.clone())?;
-    Style::register(lua, &nunc, ipc.clone())?;
+    Directory::register(lua, &nunc, Arc::clone(&ipc))?;
+    Style::register(lua, &nunc, Arc::clone(&ipc))?;
     System::register(lua, &nunc, ipc)?;
 
     lua.globals().set("nunc", nunc)?;

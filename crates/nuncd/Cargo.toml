@@ -9,11 +9,11 @@ version.workspace = true
 anyhow.workspace = true
 faccess.workspace = true
 mlua.workspace = true
+nunc-core.workspace = true
+postcard.workspace = true
 pound.workspace = true
 whoami.workspace = true
 xdg.workspace = true
-nunc-core.workspace = true
-postcard.workspace = true
 
 [lints]
 workspace = true

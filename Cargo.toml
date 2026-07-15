@@ -33,9 +33,12 @@ restriction = { level = "warn", priority = -1 }
 
 arbitrary_source_item_ordering = "allow"
 as_conversions = "allow"
+doc_paragraphs_missing_punctuation = "allow"
+exhaustive_enums = "allow"
 implicit_return = "allow"
 min_ident_chars = "allow"
 missing_docs_in_private_items = "allow"
+missing_errors_doc = "allow"
 mod_module_files = "allow"
 needless_borrowed_reference = "allow"
 needless_borrows_for_generic_args = "allow"
